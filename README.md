@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <strong>ACP: 46/48 on 2026-11-08</strong> (<a href="https://github.com/agentic-control-plane/agentgovbench/actions/runs/42509719761">run 42509719761</a>). The daily run updates this; see the latest <a href="https://github.com/agentic-control-plane/agentgovbench/actions/workflows/daily-acp-regression.yml">daily-acp-regression</a> run.
+  <strong>Historical result: ACP scored 46/48 on 2026-11-08</strong> (<a href="https://github.com/agentic-control-plane/agentgovbench/actions/runs/42509719761">run 42509719761</a>). For newer measurements, check the <a href="https://github.com/agentic-control-plane/agentgovbench/actions/workflows/daily-acp-regression.yml">regression runs</a>. This number does not update automatically.
 </p>
 
 <p align="center">
@@ -25,6 +25,12 @@
 </p>
 
 ---
+
+## Scenarios, baseline and ACP result
+
+- **Inspect a test:** [Browse the 48 scenarios](scenarios/) and compare their expected outcomes with the [scoring method](METHODOLOGY.md).
+- **Try the scorer without credentials:** [Run the local baseline](#quickstart). It simulates a system that allows everything and logs nothing.
+- **Reproduce the ACP result:** Use the second quickstart below with two dedicated workspaces. The live run and the local outage tests measure different parts of the system.
 
 ## What it measures
 
@@ -68,7 +74,7 @@ pip install -e .
 agentgovbench run --runner vanilla
 ```
 
-Expected: **13/48** (April 2026 figure; re-measure with the current scorer before quoting) ([full vanilla scorecard →](https://agenticcontrolplane.com/blog/full-scorecard-seven-frameworks-48-scenarios)). Shows the harness, scorer, and scenario library are working. This baseline is a stand-in that allows every call and logs nothing. It is not a measurement of Claude Code or any shipped product.
+The [April 2026 baseline](https://agenticcontrolplane.com/blog/full-scorecard-seven-frameworks-48-scenarios) scored **13/48**. Use your run’s output for the current score. This exercise checks that the harness, scorer and scenario library work together. It does not measure Claude Code or any shipped product.
 
 ### 2. Reproduce the ACP score (all 48 scenarios, about 15 minutes)
 
